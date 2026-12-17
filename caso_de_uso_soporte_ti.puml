@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+
+actor "Operario" as Operario
+actor "Técnico de TI" as Tecnico
+
+rectangle "Sistema de Soporte TI" {
+  usecase "Reportar falla" as UC1
+  usecase "Diagnosticar PC" as UC2
+  usecase "Realizar mantenimiento" as UC3
+  usecase "Cerrar ticket" as UC4
+}
+
+Operario --> UC1
+Tecnico --> UC2
+Tecnico --> UC3
+Tecnico --> UC4
+UC3 ..> UC4 : <<include>>
+
+@enduml
